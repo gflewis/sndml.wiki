@@ -1,11 +1,11 @@
 
 ##Introduction
 
-Scripts should be stored in a text file with a {{.txt}} extension. Each command in the script file must be on a single line unless a backslash ("\") is used as a line continuation character. A "#" is used to indicate the start of a comment.
+Scripts should be stored in a text file with a `.txt` extension. Each command in the script file must be on a single line unless a backslash ("\") is used as a line continuation character. A "#" is used to indicate the start of a comment.
 
 Use the following command line option to execute a script file.
 
-> <tt>-f</tt> <i>filename</i>
+> `-f` _filename_
 
 ###Notation
 
