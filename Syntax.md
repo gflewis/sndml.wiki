@@ -5,7 +5,7 @@ Scripts should be stored in a text file with a {{.txt}} extension. Each command 
 
 Use the following command line option to execute a script file.
 
-    -f <i>filename</i>
+> <tt>-f</tt> <i>filename</i>
 
 ###Notation
 
