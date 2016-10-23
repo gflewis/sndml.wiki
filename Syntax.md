@@ -1,23 +1,22 @@
-
 ##Introduction
 
 Scripts should be stored in a text file with a `.txt` extension. Each command in the script file must be on a single line unless a backslash ("\") is used as a line continuation character. A "#" is used to indicate the start of a comment.
 
 Use the following command line option to execute a script file.
 
-```
 > `-f` _filename_ 
-```
 
 ###Notation
 
 The following notation is used in the syntax specifications below.
 
-| [ `created` | `updated` ]  | Optional choice.  Either or neither of the keyworks may be specified. |
-| { `output` | `append` }  | Mandatory choice.  One of the keywords must be specified. |
+| Syntax | Description |
+| ------ | ----------- |
+| [ `created` \| `updated` ]  | Optional choice.  Either or neither of the keyworks may be specified. |
+| { `output` \| `append` }  | Mandatory choice.  One of the keywords must be specified. |
 | "{" _clause_ "}"  | The clause is specified between curly braces. |
-**Note:**  All keywords are lower case.
 
+**Note:**  All keywords are lower case.
 
 ##DateTime Notation
 
