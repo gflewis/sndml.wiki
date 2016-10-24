@@ -35,18 +35,13 @@ In addition, a **minus** or/or **plus** clause can be appended to a datetime. Th
          [ plus  <i>n</i> { days | hours | minutes | seconds } ] 
 </pre>
 
-For a time span of the past 60 minutes specify
+For the last 60 minutes specify
 
-```
-from now minus 1 hours to now
-```
+    from now minus 1 hours to now
 
-For a time span of the past week ending at 5:00 AM GMT specify
+For the last week ending at 5:00 AM GMT specify
 
-```
-from today minus 7 days plus 5 hours to today plus 5 hours
-```
-
+    from today minus 7 days plus 5 hours to today plus 5 hours
 
 ##load
 
@@ -54,38 +49,36 @@ The **load** command is used to load data  from a ServiceNow table (source table
 
 The name of the destination table is the same as the name of the source table (unless the **into** clause is specified).  If the destination table does not exist then it will be created  based on schema information retrieved from ServiceNow.
 
-
 ###Syntax
 
-`load` _tablename_ [ `into` _sqltablename_ ] [ `truncate` ] 
-> [ `insert-only` | `update-insert` | `compare-timestamps` ] 
-> [ [ `created` | `updated` ] `from` _datetime_ [ `to` _datetime_ ] ] 
-> [ `where` "{" _encodedquery_ "}" ] 
+<pre>
+load <i>tablename</i> [ into <i>sqltablename</i> ] [ truncate ] 
+     [ insert-only | update-insert ] 
+     [ [ created | updated ] from <i>datetime</i> [ to <i>datetime</i> ] ] 
+     [ where "{" <i>encodedquery</i> "}" ] 
+</pre>
 
 ###into
 
 Used to specify an alternate name for the destination table. By default the destination table has the same name as the source table. If the destination table does not exist then it will be created based on schema information extracted from ServiceNow.
 
-
 ###truncate
 
 This option causes the destination table to be truncated before starting the load process.
-
 
 ###insert-only
 
 This load method performs inserts only. If any record already exists in the destination table then   a primary key violation will be thrown. This options should only be used if it is known that the records do **not** exist in the destination table.   This method is the default if **truncate** is specified. 
 
-
 ###update-insert
 
 This is the default load method unless **truncate** is specified. First an attempt will be made to update the record in the destination table. If the record is not found then it will be inserted.
 
-
+<!--
 ###compare-timestamps
 
 This load method causes the destination table to be read before an insert or update is attempted.  If the record is found in the destination table then the  timestamps (**sys_updated_on**) are compared.   The destination record is updated only if the source record is more recent. If the record is not found in the destination table, it is inserted.
-
+-->
 
 ###from and to dates
 
@@ -95,52 +88,41 @@ Dates must be specified using the format _yyyy-mm-dd_ or _yyyy-mm-dd hh:mm:ss_. 
 
 For additional details refer to **DateTime Notation** above.
 
-
 ###where
 
- Allows specification of an encoded query used to restrict the records process. The encoded query is applied **in addition to** any date range specified. The encoded query must appear inside curly braces.
-
+Allows specification of an encoded query used to restrict the records process. The encoded query is applied **in addition to** any date range specified. The encoded query must appear inside curly braces.
 
 ###Examples
 
 The following command will load all Linux servers into a SQL table named **linux_server**. The SQL table will be created if it does not already exist. If it exists and contains data then records from ServiceNow will be inserted and/or updated based on the primary key which is  **sys_id**.
 
-```
-load cmdb_ci_linux_server into linux_server
-```
+    load cmdb_ci_linux_server into linux_server
 
 The following script will load all **change_request** tickets from the first half of 2012, one month at a time starting with the most recent month.
 
 ```
-
 load change_request from 2012-06-01 to 2012-07-01
 load change_request from 2012-05-01 to 2012-06-01
 load change_request from 2012-04-01 to 2012-05-01
 load change_request from 2012-03-01 to 2012-04-01
 load change_request from 2012-02-01 to 2012-03-01
 load change_request from 2012-01-01 to 2012-02-01
-
 ```
 
 The following script will load all records from the tables **sys_user**, **sys_user_group** and **sys_user_grmember**. Existing records in   **sys_user** and **sys_user_group** will be updated only if they have changed (based on timestamp). The table **sys_user_grmember**  will be truncated and reloaded.
 
 ```
-
 load sys_user compare-timestamps
 load sys_user_group compare-timestamps
 load sys_user_grmember truncate
-
 ```
 
 The following command will load all P1 "Network" incidents  updated in the last seven days through midnight GMT.
 
 ```
-
 load incident into p1_network_incident from today minus 7 days to today \
-  where { priority<2^category=network } 
-
+  where {priority<2^category=network} 
 ```
-
 
 ##refresh
 
@@ -149,33 +131,27 @@ This command loads records that have been updated or inserted (based on **sys_up
 
 ###Syntax
 
-```
-`refresh` _tablename_ [ `into` _sqltablename_ ] 
-> `since` _datetime_ 
-> [ `where` "{" _encodedquery_ "}" ] 
-```
+<pre>
+refresh <i>tablename</i> [ into <i>sqltablename</i> ] 
+        since <i>datetime</i>
+        [ where "{" <i>encodedquery</i> "}" ] 
+</pre>
 
 ###Example
 
 Note that this **refresh** command:
 
-```
-refresh change_request since today
-```
+    refresh change_request since today
 
 performs exactly the same function as this **load** command:
 
-```
-load change_request updated from today to now
-```
-
+    load change_request updated from today to now
 
 ##refresh every
 
 This command polls the ServiceNow instance periodically looking for updated or inserted records. The command may be preceded by one or more  **load** commands. This command will cause the application to continue running indefinitely until it is killed or cancelled. 
 
 It is also possible to have multiple **refresh every** commands in single script file and for them to have different frequencies. However, the application is single threaded and it will not  perform multiple concurrent queries against the ServiceNow instance.
-
 
 ###Syntax
 
