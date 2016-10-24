@@ -24,17 +24,17 @@ Dates must be specified using the format _yyyy-mm-dd_ or _yyyy-mm-dd hh:mm:ss_. 
 
 Starting dates are inclusive.  Ending dates are exclusive.   The following range includes all dates in December 2012 from midnight GMT on December 1 through 12:59:59 PM GMT on December 31.  
 
-```
-from 2012-12-01 to 2013-01-01
-```
+    from 2012-12-01 to 2013-01-01
 
 Two special dates are permitted.  The keyword **now** is used to indicate the current date/time. The keywork **today** is used to indicated the start of the current date in GMT.
 
 In addition, a **minus** or/or **plus** clause can be appended to a datetime. The syntax is as follows:
 
-```
-> _datetime_ [ `minus` _n_ { `days` | `hours` | `minutes` | `seconds` } ] [ `plus` _n_ { `days` | `hours` | `minutes` | `seconds` } ] 
-```
+<pre>
+<i>datetime</i> [ minus <i>n</i> { days | hours | minutes | seconds } ]
+         [ plus  <i>n</i> { days | hours | minutes | seconds } ] 
+</pre>
+
 For a time span of the past 60 minutes specify
 
 ```
