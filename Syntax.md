@@ -221,13 +221,12 @@ prune <i>tablename</i> [ into <i>sqltablename</i> ] since <i>datetime</i>
 
 The **prune every** command polls **sys_audit_delete** periodically to identify records which need to be deleted in the destination table. 
 
-
 ###Syntax
 
 <pre>
 prune <i>tablename</i> [ into <i>sqltablename</i> ] 
       [ since <i>datetime</i> ] 
-     every <i>n</i> { seconds | minutes | hours } 
+      every <i>n</i> { seconds | minutes | hours } 
 </pre>
 
 ###Examples
