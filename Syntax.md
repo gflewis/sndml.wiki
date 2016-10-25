@@ -155,17 +155,16 @@ It is also possible to have multiple **refresh every** commands in single script
 
 ###Syntax
 
-```
-`refresh` _tablename_ [ `into` _sqltablename_ ] 
-> [ `since` _datetime_ ] 
-> `every` _n_ { `seconds` | `minutes` | `hours` } 
-> [ `where` "{" _encodedquery_ "}" ] 
-```
+<pre>
+refresh <i>tablename</i> [ into <i>sqltablename</i> ] 
+        [ since <i>datetime</i> ] 
+        every <i>n</i> { seconds | minutes | hours } 
+        [ where "{" <i>encodedquery</i> "}" ] 
+</pre>
 
 ###into
 
 Used to specify an alternate name for the destination table. By default the destination table has the same name as the source table. If the destination table does not exist then it will be created based on schema information extracted from ServiceNow.
-
 
 ###every
 
@@ -175,7 +174,6 @@ Used to specify the frequency with which the application will poll the ServiceNo
 ###since
 
 Used to specify a starting date/time for the initial query. The _datetime_ may specified using the format _yyyy-mm-dd hh:mm:ss_ or using the keyword **today** or **now**.   All dates must be specified in GMT. The keyword **today** will be interpreted as midnight GMT.
-
 
 ###where
 
@@ -187,16 +185,13 @@ An encoded query string used to restrict the records retrieved.
 The following example will load all P1 incidents created or updated since 5:30 PM (GMT) yesterday and then poll the system every 5 minutes for any newly created or updated P1 incidents. The application will continue running until it is killed. 
 
 ```
-
 load incident from today minus 390 minutes where { priority<2 }
 refresh incident every 5 minutes where { priority<2 }
-
 ```
 
 The following example will load all upcoming change requests and change tasks into the the tables **upcoming_change_request** and **upcoming_change_task** respectively and then monitor the system every 10 minutes for any changes. The application will continue running until it is killed. This script will not correctly account for change requests or change tasks which are deleted after it starts running.  For that you need the  **prune** operation (described below). 
 
 ```
-
 load    change_request into upcoming_change_request truncate \
                        where { start_date>javascript:gs.daysAgoEnd(0) }
 load    change_task    into upcoming_change_task    truncate \
@@ -205,7 +200,6 @@ refresh change_request into upcoming_change_request every 10 minutes \
                        where { start_date>javascript:gs.daysAgoEnd(0) }
 refresh change_task    into upcoming_change_task    every 10 minutes \
                        where { request.start_date>javascript:gs.daysAgoEnd(0) }
-
 ```
 
 
@@ -213,19 +207,15 @@ refresh change_task    into upcoming_change_task    every 10 minutes \
 
 The **prune** command scans **sys_audit_delete** to identify records which need to be deleted in the destination table. 
 
-
 ###Syntax
 
-```
-`prune` _tablename_ [ `into` _sqltablename_ ] `since` _datetime_ 
-```
+<pre>
+prune <i>tablename</i> [ into <i>sqltablename</i> ] since <i>datetime</i> 
+</pre>
 
 ###Examples
 
-```
-prune change_task into upcoming_change_task since 2013-01-01
-```
-
+    prune change_task into upcoming_change_task since 2013-01-01
 
 ##prune every
 
@@ -234,38 +224,31 @@ The **prune every** command polls **sys_audit_delete** periodically to identify 
 
 ###Syntax
 
-```
-`prune` _tablename_ [ `into` _sqltablename_ ] 
-> [ `since` _datetime_ ] 
-> `every` _n_ { `seconds` | `minutes` | `hours` } 
-```
+<pre>
+prune <i>tablename</i> [ into <i>sqltablename</i> ] 
+      [ since <i>datetime</i> ] 
+     every <i>n</i> { seconds | minutes | hours } 
+</pre>
 
 ###Examples
 
-```
-prune change_task into upcoming_change_task every 60 minutes
-```
-
+    prune change_task into upcoming_change_task every 60 minutes
 
 ##sql
 
 The **sql** command is a pass-through to the database. The application executes the command using an **executeImmediate** followed by a **commit**. The command to be executed must be enclosed in curly braces. 
 
-
 ###Syntax
 
-```
-sql"{" _statement_ "}" 
-```
+<pre>
+sql "{" <i>statement</i> "}" 
+</pre>
 
 ###Examples
 
-```
-sql { truncate table ritm_variable }
-```
+    sql { truncate table ritm_variable }
 
 ```
-
 sql { merge into ritm_variable t \
 using ( \
   select \
@@ -299,4 +282,3 @@ values ( \
   s.var_name, s.var_value, s.ref_table, s.question_text) } 
 
 ```
-
