@@ -74,17 +74,15 @@ This load method performs inserts only. If any record already exists in the dest
 
 This is the default load method unless **truncate** is specified. First an attempt will be made to update the record in the destination table. If the record is not found then it will be inserted.
 
-<!--
 ###compare-timestamps
 
-This load method causes the destination table to be read before an insert or update is attempted.  If the record is found in the destination table then the  timestamps (**sys_updated_on**) are compared.   The destination record is updated only if the source record is more recent. If the record is not found in the destination table, it is inserted.
--->
+This load method causes the destination table to be read before an insert or update is attempted. If the record is found in the destination table then the  timestamps (**sys_updated_on**) are compared. The destination record is updated only if the source record is more recent. If the record is not found in the destination table, it is inserted.
 
 ###from and to dates
 
 Allows specification of a record creation date range (based on **sys_created_on**) or update date range (based on **sys_updated_on**). The default is to use a creation date range. If a **from** date is specified then it is inclusive (not exclusive). In other words, records created on or after the **from** date will be included. If a **to** date is specified then it is exclusive (not inclusive). In other words, only records created before the **to** date will be included.
 
-Dates must be specified using the format _yyyy-mm-dd_ or _yyyy-mm-dd hh:mm:ss_.   If no time is specified then **00:00:00** (midnight) is assumed. All dates are in GMT.
+Dates must be specified using the format _yyyy-mm-dd_ or _yyyy-mm-dd hh:mm:ss_.  If no time is specified then **00:00:00** (midnight) is assumed. All dates are in GMT.
 
 For additional details refer to **DateTime Notation** above.
 
