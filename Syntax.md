@@ -12,9 +12,9 @@ The following notation is used in the syntax specifications below.
 
 | Syntax | Description |
 | ------ | ----------- |
-| <code>[&nbsp;created&nbsp;\|&nbsp;updated&nbsp;]</code>  | Optional choice.  Either or neither of the keyworks may be specified. |
-| <code>{ output \| append }</code>  | Mandatory choice.  One of the keywords must be specified. |
-| <code>"{" <i>clause</i> "}"</code>  | The clause is specified between curly braces. |
+| <code>[&nbsp;created&nbsp;\|&nbsp;updated&nbsp;]</code> | Optional choice. Either or neither of the keyworks may be specified. |
+| <code>{ output \| append }</code> | Mandatory choice. One of the keywords must be specified. |
+| <code>"{" <i>clause</i> "}"</code> | The clause is specified between curly braces. |
 
 **Note:**  All keywords are lower case.
 
