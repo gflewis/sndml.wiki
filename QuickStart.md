@@ -1,8 +1,4 @@
-## Overview
-
 This Quick Start Guide assumes that you are using a personal Developer instance of ServiceNow with admin role, and a MySQL database. For other databases you will need to use a different JAR file and make adjustments to the properties file.
-
-## Initial Setup
 
 ### 1) Download JAR file
 
@@ -15,16 +11,17 @@ Create a database named "sndm" and ensure that you are using MySQL credentials t
     create table sndm.foo (bar varchar(10), primary key(bar));
     drop table sndm.foo;
 
-### 3) Create sndm.properties file
+### 3) Create properties file
 
-Create a text file named `sndm.properties` with seven lines as follows.  Provide your ServiceNow and MySQL connection parameters. 
+Create a text file named `sndm.properties` as follows. 
+Specify your ServiceNow and MySQL connection parameters. 
 
     servicenow.url=https://dev00000.service-now.com/
     servicenow.username=admin
-    servicenow.password=admin
-    datamart.url=jdbc:mysql:localhost
+    servicenow.password=secret
+    datamart.url=jdbc:mysql://localhost
     datamart.username=admin
-    datamart.password=tiger
+    datamart.password=secret
     datamart.schema=sndm
     datamart.dialect=mysql
 
