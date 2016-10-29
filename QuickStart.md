@@ -37,5 +37,5 @@ Create a file named `load_location.txt`  with a single line as follows:
 
 At this point the application should create a table named `cmn_location` in your MySQL database, and copy into it the contents of the ServiceNow `cmn_location` table. If you run the application a second time it will detect that the SQL table already exists. It will match field names between the ServiceNow and SQL tables, and update or insert records using `sys_id`. 
 
-If you have gotten this far successfully, then proceed to [Scripts] to read about more script files.
+If you have gotten this far successfully, then proceed to [[Scripts]] to read about more script files.
 
