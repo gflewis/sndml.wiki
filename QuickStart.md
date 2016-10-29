@@ -1,5 +1,3 @@
-## :warning: This page is currently under construction
-
 ## Overview
 
 This Quick Start Guide assumes that you are using a personal Developer instance of ServiceNow with admin role, and a MySQL. For other databases you will need to use a different JAR file and make adjustments to the properties file.
