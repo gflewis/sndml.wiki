@@ -1,12 +1,10 @@
-Welcome to the sndml wiki!
+## :warning: This site is currently under construction
 
-[[Syntax]]
+The ServiceNow Data Mart Loader (_a.k.a._ ServiceNow DataPump) is a Java application which uses ServiceNow’s Web Services (SOAP) API to extract meta-data and data from ServiceNow. The Loader automatically creates tables in an SQL database based on meta-data extracted from ServiceNow. It supports a variety of load and synchronization operations including 
+* back-loading of historical data
+* "refresh" which inserts/updates any records which have been inserted/updated in ServiceNow since the last run
+* "prune" which deletes any records which have been deleted in ServiceNow since the last run
 
-<h1>This is a level one heading</h1>
-<h2>This is a level two heading</h2>
-This text is in <b>bold</b>.
-<tt>This text is monospaced</tt>
-<table>
- <tr><th>Header 1</th><th>Header 2</th></tr>
- <tr><td>Data 1</td><td>Data 2</td></tr>
-</table>
+This program is freely distributed software. You are welcome to redistribute and/or modify it. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY, explicit or implied. 
+
+For a quick tutorial, please see [Getting started](Getting started).
