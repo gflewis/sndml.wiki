@@ -2,7 +2,7 @@ This Quick Start Guide assumes that you are using a personal Developer instance 
 
 ### 1) Download JAR file
 
-For MySQL you will need a copy of the JAR file <code>sndml-<i>n.n.n</i>-mysql.jar</code> which can be found in the **bin.zip** file (<code>sndml-<i>n.n.n</i>-bin.zip</code>) which can downloaded from the [Releases directory](../releases). The "mysql" JAR file contains a bundled JDBC driver for the MySQL database.
+For MySQL you will need a copy of the JAR file <code>sndml-<var>n.n.n</var>-mysql.jar</code> which can be found in the **bin.zip** file (<code>sndml-<var>n.n.n</var>-bin.zip</code>) which can downloaded from the [Releases directory](../releases). The "mysql" JAR file contains a bundled JDBC driver for the MySQL database.
 
 ### 2) Configure database access
 
@@ -34,7 +34,7 @@ Create a file named `load_location.txt`  with a single line as follows:
 ### 5) Run the script
 
 <pre>
-java -jar sndm-<i>n.n.n</i>-mysql.jar -p sndm.properties -f load_location.txt
+java -jar sndm-<var>n.n.n</var>-mysql.jar -p sndm.properties -f load_location.txt
 </pre>
 
 At this point the application should create a table named `cmn_location` in your MySQL database, and copy into it the contents of the ServiceNow `cmn_location` table. If you run the application a second time it will detect that the SQL table already exists. It will match field names between the ServiceNow and SQL tables, and update or insert records using `sys_id`. 
