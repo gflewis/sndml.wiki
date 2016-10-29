@@ -41,8 +41,8 @@ Two special dates are permitted. The keyword **now** is used to indicate the cur
 In addition, a **minus** or/or **plus** clause can be appended to a datetime. The syntax is as follows:
 
 <pre>
-<i>datetime</i> [ minus <i>n</i> { days | hours | minutes | seconds } ] 
-         [ plus <i>n</i> { days | hours | minutes | seconds } ] 
+<var>datetime</var> [ minus <var>n</var> { days | hours | minutes | seconds } ] 
+         [ plus <var>n</var> { days | hours | minutes | seconds } ] 
 </pre>
 
 For a time span of the past 60 minutes specify
@@ -60,13 +60,13 @@ The name of the destination table is the same as the name of the source table (u
 
 ### Syntax
 <pre>
-load <i>tablename</i> [ into <i>sqltablename</i> ] [ truncate ] 
+load <var>tablename</var> [ into <var>sqltablename</var> ] [ truncate ] 
      [ insert-only | update-insert | compare-timestamps ] 
-     [ [ created | updated ] from <i>datetime</i> [ to <i>datetime</i> ] ] 
-     [ where <i>encodedquery</i> ] 
+     [ [ created | updated ] from <var>datetime</var> [ to <var>datetime</var> ] ] 
+     [ where <var>encodedquery</var> ] 
 </pre>
 
-The <i>encodedquery</i> must be enclosed in curly braces (_i.e._ { } ).
+The <var>encodedquery</var> must be enclosed in curly braces (_i.e._ { } ).
 
 ### into
 Used to specify an alternate name for the destination table. By default the destination table has the same name as the source table. If the destination table does not exist then it will be created based on schema information extracted from ServiceNow.
@@ -124,12 +124,12 @@ This command loads records that have been updated or inserted (based on **sys_up
 
 ### Syntax
 <pre>
-refresh <i>tablename</i> [ into <i>sqltablename</i> ] 
-        since <i>datetime</i>
-        [ where <i>encodedquery</i> ] 
+refresh <var>tablename</var> [ into <var>sqltablename</var> ] 
+        since <var>datetime</var>
+        [ where <var>encodedquery</var> ] 
 </pre>
 
-The <i>encodedquery</i> must be enclosed in curly braces (_i.e._ { } ).
+The <var>encodedquery</var> must be enclosed in curly braces (_i.e._ { } ).
 
 ### Example
 Note that this **refresh** command:
@@ -175,7 +175,7 @@ The **prune** command scans **sys_audit_delete** to identify records which need 
 
 ### Syntax
 <pre>
-prune <i>tablename</i> [ into <i>sqltablename</i> ] since <i>datetime</i>
+prune <var>tablename</var> [ into <var>sqltablename</var> ] since <var>datetime</var>
 </pre>
 
 ### Example
@@ -186,7 +186,7 @@ This command must appear as the first line in the script.  It causes all subsequ
 
 ### Syntax
 <pre>
-every <i>n</i> { seconds | minutes | hours } 
+every <var>n</var> { seconds | minutes | hours } 
 </pre>
 
 ### Example
@@ -201,10 +201,10 @@ The **sql** command is a pass-through to the database. The application executes 
 ### Syntax
 
 <pre>
-sql <i>sqlstatement</i>
+sql <var>sqlstatement</var>
 </pre>
 
-The <i>sqlstatement</i> must be enclosed in curly braces (_i.e._ { } ).  If the statement spans more than one line, you must place a "\" at the end of each line except the last.
+The <var>sqlstatement</var> must be enclosed in curly braces (_i.e._ { } ).  If the statement spans more than one line, you must place a "\" at the end of each line except the last.
 
 ### Examples
 ```
