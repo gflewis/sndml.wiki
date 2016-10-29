@@ -2,11 +2,16 @@
 
 ## Overview
 
-This Quick Start Guide assumes that you are using MySQL. For other databases you will need to make adjustments to the properties file.
+This Quick Start Guide assumes that you are using MySQL. For other databases you will need to use a different JAR file anmd make adjustments to the properties file.
 
 ## Initial Setup
 
-### 1) Install and Configure your database
+### 1) Download JAR file
+
+For MySQL you will need the JAR file sndml-n.n.n-mysql.jar which can be found in sndml-n.n.n-bin.zip which can downloaded from the releases directory. 
+
+
+### 2) Install and Configure your database
 
 You will require database account with <tt>CREATE TABLE</tt> role. Verify that your user has create table capability by typing in these two commands:
 
@@ -20,9 +25,6 @@ SQL> drop table foo;
 Table dropped.
 ~~~~
 
-### 2) Download servicenow-sql-pump.jar
-
-The file <tt>servicenow-sql-pump.jar</tt> can be downloaded from [Files](/projects/servicenowpump/files). 
 
 ### 3) Configure ServiceNow Web Services access
 
