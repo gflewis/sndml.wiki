@@ -7,7 +7,7 @@ The name of the properties file should be specified on the command line with the
 | :black_circle: | `servicenow.url`        | URL of the ServiceNow instance | 
 | :black_circle: | `servicenow.username`   | |
 | :black_circle: | `servicenow.password`   | |
-| :white_circle: | `servicenow.aggregates` | Set to "true" if the Aggregate Web Services plug-in is installed, otherwise "false" |
+| :white_circle: | `servicenow.aggregates` | Should be set to "true" if the Aggregate Web Services plug-in is installed, and "false" if not installed |
 | :black_circle: | `datamart.url`          | JDBC URL for the target database; for example: "jdbc:mysql://localhost:3306/sndm" |
 | :black_circle: | `datamart.username`     | | 
 | :black_circle: | `datamart.password`     | |
