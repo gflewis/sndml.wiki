@@ -211,6 +211,7 @@ The <i>sqlstatement</i> must be enclosed in curly braces (_i.e._ { } ).  If the 
 sql { truncate table ritm_variable }
 ```
 
+The following example performs an Oracle "merge".
 ```
 sql { merge into ritm_variable t \
 using ( \
