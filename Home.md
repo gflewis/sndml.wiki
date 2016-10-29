@@ -6,3 +6,7 @@ The ServiceNow Data Mart Loader (formerly ServiceNow DataPump) is a Java applica
 This program is freely distributed software. You are welcome to redistribute and/or modify it. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY, explicit or implied. 
 
 For a quick tutorial, please see [Getting started](QuickStart).
+
+For script file syntax see [[Scripts]].
+
+For properties file settings see [[Configuration]].
