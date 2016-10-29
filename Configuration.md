@@ -4,13 +4,14 @@ The name of the properties file should be specified on the command line with the
 
 | Property                | :white_circle: | Description |
 |:------------------------|---|:------------|
-| `servicenow.url`      | :black_circle: | URL of the ServiceNow instance 
-| `servicenow.username` | :black_circle: |
-| `servicenow.password` | :black_circle: |
-| `datamart.url`         | :black_circle: | JDBC URL for the target database; for example: "jdbc:mysql://localhost:3306/sndm"
-| `datamart.username`   | :black_circle: | 
-| `datamart.password`   | :black_circle: |
-| `datamart.schema`     | | Causes all databases table names to be prefixed with the specified schema name
+| `servicenow.url`        | :black_circle: | URL of the ServiceNow instance 
+| `servicenow.username`   | :black_circle: |
+| `servicenow.password`   | :black_circle: |
+| `servicenow.aggregates` | | Set to "true" if the Aggregate Web Services plug-in is installed, otherwise "false" |
+| `datamart.url`          | :black_circle: | JDBC URL for the target database; for example: "jdbc:mysql://localhost:3306/sndm"
+| `datamart.username`     | :black_circle: | 
+| `datamart.password`     | :black_circle: |
+| `datamart.schema`       | | Causes all databases table names to be prefixed with the specified schema name
 | `datamart.schema.servicenow.url` | | Used to specify an an alternate ServiceNow instance for table definitions as described [here](Using a non admin account)
 | `datamart.schema.servicenow.username` | | See above
 | `datamart.schema.servicenow.password` | | See above
