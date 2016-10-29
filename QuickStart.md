@@ -1,8 +1,8 @@
-This Quick Start Guide assumes that you are using a personal Developer instance of ServiceNow with admin role, and a MySQL database. For other databases you will need to use a different JAR file and make adjustments to the properties file.
+This Quick Start Guide assumes that you are using a personal Developer instance of ServiceNow with admin role, and a MySQL database. For other databases you will need to use a different JAR file and make adjustments to the properties file in section 3.
 
 ### 1) Download JAR file
 
-For MySQL you will need the JAR file sndml-n.n.n-mysql.jar which can be found in sndml-n.n.n-bin.zip which can downloaded from the [Releases directory](../releases). This JAR file contains a bundled JDBC driver for the MySQL database.
+For MySQL you will need the JAR file sndml-<i>n.n.n</i>-mysql.jar which can be found in sndml-<i>n.n.n</i>-bin.zip which can downloaded from the [Releases directory](../releases). This JAR file contains a bundled JDBC driver for the MySQL database.
 
 ### 2) Configure database access
 
@@ -33,7 +33,9 @@ Create a file named `load_location.txt`  with a single line as follows:
 
 ### 5) Run the script
 
-    java -jar sndm-n.n.n-mysql.jar -p sndm.properties -f load_location.txt
+<pre>
+java -jar sndm-<i>n.n.n</i>-mysql.jar -p sndm.properties -f load_location.txt
+</pre>
 
 At this point the application should create a table named `cmn_location` in your MySQL database, and copy into it the contents of the ServiceNow `cmn_location` table. If you run the application a second time it will detect that the SQL table already exists. It will match field names between the ServiceNow and SQL tables, and update or insert records using `sys_id`. 
 
