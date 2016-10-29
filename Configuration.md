@@ -4,7 +4,7 @@ The name of the properties file should be specified on the command line with the
 
 | :white_circle: | Property                 | Description |
 |----------------|:-------------------------|:------------|
-| :black_circle: | `servicenow.url`         | URL of the ServiceNow instance; for example: "https://dev12345.service-now.com/" | 
+| :black_circle: | `servicenow.url`         | URL of the ServiceNow instance; for example: "https://dev00000.service-now.com/" | 
 | :black_circle: | `servicenow.username`    | |
 | :black_circle: | `servicenow.password`    | |
 | :white_circle: | `servicenow.aggregates`  | The default is "false". Set to "true" if the Aggregate Web Services plug-in is installed, thereby allowing the application to verify that the number of retrieved keys matches the expected value. |
