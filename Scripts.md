@@ -4,7 +4,7 @@ Scripts should be stored in a text file with a **.txt** extension.
 Use the following command line option to execute a script file.
 
 <pre>
--f <i>filename</i>
+-f <var>filename</var>
 </pre>
 
 ### Comments and Long Lines
