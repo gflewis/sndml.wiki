@@ -7,8 +7,8 @@ The name of the properties file should be specified on the command line with the
 | :black_circle: | `servicenow.url`         | URL of the ServiceNow instance; for example: "https://dev00000.service-now.com/" | 
 | :black_circle: | `servicenow.username`    | |
 | :black_circle: | `servicenow.password`    | |
-| :white_circle: | `servicenow.aggregates`  | The default is "false". Set to "true" if the Aggregate Web Services plug-in is installed, thereby allowing the application to verify that the number of retrieved keys matches the expected value. |
-| :white_circle: | `servicenow.compression` | The default is "true". Set to "false" to disable GZIP compression of HTTP responses. |
+| :white_circle: | `servicenow.aggregates`  | Default is "false". Set to "true" if the Aggregate Web Services plug-in is installed, thereby allowing the application to verify that the number of retrieved keys matches the expected value. |
+| :white_circle: | `servicenow.compression` | Default is "true". Set to "false" to disable GZIP compression of HTTP responses. |
 | :white_circle: | `servicenow.timeout`     | Used to set an HTTP response timeout in milliseconds. |
 | :black_circle: | `datamart.url`           | JDBC URL for the target database; for example: "jdbc:mysql://localhost:3306/sndm" |
 | :black_circle: | `datamart.username`      | | 
@@ -19,4 +19,6 @@ The name of the properties file should be specified on the command line with the
 | :white_circle: | `datamart.schema.servicenow.username` | See above |
 | :white_circle: | `datamart.schema.servicenow.password` | See above |
 | :white_circle: | `datamart.autocreate` | The default is "true", which causes the application to automatically create tables in the target database whenever it detects that the table is missing. If "false", the application will instead throw an exception if the target table is missing. |
+| :white_circle: | `datamart.limit` | Default is 200. Sets the number of records read per Web Services **getRecords** call (except where overridden for a specific table). |
+| :white_circle: | <code>datamart.<i>tablename</i>.limit</code> | Default is `datamart.limit`. Sets the number of records read per Web Services **getRecords** call for a specific table. |
 
