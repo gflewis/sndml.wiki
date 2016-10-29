@@ -16,13 +16,10 @@ A "#" is used to indicate the start of a comment line.
 Quoted strings must be enclosed in curly braces.  Quoted strings are used for encoded queries and SQL queries.
 
 ### Examples
-```
-load incident where {priority<2^category=network}
-```
 
-```
-sql { truncate table cmn_department }
-```
+    load incident where {priority<2^category=network}
+
+    sql { truncate table cmn_department }
 
 ### Optional and Mandatory Choices
 The following notation is used in the syntax specifications below.
@@ -33,14 +30,13 @@ The following notation is used in the syntax specifications below.
 **Note:**  All keywords are lower case.
 
 ### DateTime Notation
-Dates must be specified using the format _YYYY-MM-DD_ or _YYYY-MM-DD HH:MM:SS_.   
-If no time is specified then 00:00:00 (midnight) is assumed. All dates are in GMT.
+Dates must be specified using the format _YYYY-MM-DD_ or _YYYY-MM-DD HH:MM:SS_. If no time is specified then 00:00:00 (midnight) is assumed. All dates are in GMT.
 
-Starting dates are inclusive.  Ending dates are exclusive.   The following range includes all dates in December 2012 from midnight GMT on December 1 through 12:59:59 PM GMT on December 31.  
+Starting dates are inclusive. Ending dates are exclusive. The following range includes all dates in December 2012 from midnight GMT on December 1 through 12:59:59 PM GMT on December 31.
 
     from 2012-12-01 to 2013-01-01
 
-Two special dates are permitted.  The keyword **now** is used to indicate the current date/time. The keyword **today** is used to indicated the start of the current date in GMT.
+Two special dates are permitted. The keyword **now** is used to indicate the current date/time. The keyword **today** is used to indicated the start of the current date in GMT.
 
 In addition, a **minus** or/or **plus** clause can be appended to a datetime. The syntax is as follows:
 
