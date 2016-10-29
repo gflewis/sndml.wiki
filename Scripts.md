@@ -54,9 +54,9 @@ For a time span of the past week ending at 5:00 AM GMT specify
     from today minus 7 days plus 5 hours to today plus 5 hours
 
 ## load
-The **load** command is used to load data  from a ServiceNow table (source table) into an SQL table (destination table).
+The **load** command is used to load data from a ServiceNow table (source table) into an SQL table (destination table).
 
-The name of the destination table is the same as the name of the source table (unless the **into** clause is specified).  If the destination table does not exist then it will be created  based on schema information retrieved from ServiceNow.
+The name of the destination table is the same as the name of the source table (unless the **into** clause is specified). If the destination table does not exist then it will be created  based on schema information retrieved from ServiceNow.
 
 ### Syntax
 <pre>
@@ -75,18 +75,18 @@ Used to specify an alternate name for the destination table. By default the dest
 This option causes the destination table to be truncated before starting the load process.
 
 ### insert-only
-This load method performs inserts only. If any record already exists in the destination table then   a primary key violation will be thrown. This options should only be used if it is known that the records do **not** exist in the destination table.   This method is the default if **truncate** is specified. 
+This load method performs inserts only. If any record already exists in the destination table then a primary key violation will be thrown. This options should only be used if it is known that the records do **not** exist in the destination table. This method is the default if **truncate** is specified. 
 
 ### update-insert
 This is the default load method unless **truncate** is specified. First an attempt will be made to update the record in the destination table. If the record is not found then it will be inserted.
 
 ### compare-timestamps
-This load method causes the destination table to be read before an insert or update is attempted.  If the record is found in the destination table then the  timestamps (**sys_updated_on**) are compared.   The destination record is updated only if the source record is more recent. If the record is not found in the destination table, it is inserted.
+This load method causes the destination table to be read before an insert or update is attempted.  If the record is found in the destination table then the  timestamps (**sys_updated_on**) are compared. The destination record is updated only if the source record is more recent. If the record is not found in the destination table, it is inserted.
 
 ### from and to dates
 Allows specification of a record creation date range (based on **sys_created_on**) or update date range (based on **sys_updated_on**). The default is to use a creation date range. If a **from** date is specified then it is inclusive (not exclusive). In other words, records created on or after the **from** date will be included. If a **to** date is specified then it is exclusive (not inclusive). In other words, only records created before the **to** date will be included.
 
-Dates must be specified using the format _YYYY-MM-DD_ or _YYYY-MM-DD HH:MM:SS_.   If no time is specified then 00:00:00 (midnight) is assumed. All dates are in GMT.
+Dates must be specified using the format _YYYY-MM-DD_ or _YYYY-MM-DD HH:MM:SS_. If no time is specified then 00:00:00 (midnight) is assumed. All dates are in GMT.
 
 For additional details refer to **DateTime Notation** above.
 
@@ -113,7 +113,7 @@ The following script will load all records from the tables **sys_user**, **sys_u
     load sys_user_group compare-timestamps
     load sys_user_grmember truncate
 
-The following command will load all P1 "Network" incidents 
+The following command will load all P1 "Network" incidents
 updated in the last seven days through midnight GMT.
 
     load incident into p1_network_incident from today minus 7 days to today \
