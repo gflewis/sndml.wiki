@@ -2,7 +2,7 @@ This Quick Start Guide assumes that you are using a personal Developer instance 
 
 ### 1) Download JAR file
 
-For MySQL you will need the JAR file sndml-<i>n.n.n</i>-mysql.jar which can be found in the *bin.zip* file (sndml-<i>n.n.n</i>-bin.zip) which can downloaded from the [Releases directory](../releases). The "mysql" JAR file contains a bundled JDBC driver for the MySQL database.
+For MySQL you will need the JAR file sndml-<i>n.n.n</i>-mysql.jar which can be found in the **bin.zip** file (sndml-<i>n.n.n</i>-bin.zip) which can downloaded from the [Releases directory](../releases). The "mysql" JAR file contains a bundled JDBC driver for the MySQL database.
 
 ### 2) Configure database access
 
