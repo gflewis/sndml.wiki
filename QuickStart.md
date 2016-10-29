@@ -8,7 +8,7 @@ This Quick Start Guide assumes that you are using MySQL. For other databases you
 
 ### 1) Download JAR file
 
-For MySQL you will need the JAR file sndml-n.n.n-mysql.jar which can be found in sndml-n.n.n-bin.zip which can downloaded from the releases directory. 
+For MySQL you will need the JAR file sndml-n.n.n-mysql.jar which can be found in sndml-n.n.n-bin.zip which can downloaded from the [releases](../releases). 
 
 
 ### 2) Install and Configure your database
