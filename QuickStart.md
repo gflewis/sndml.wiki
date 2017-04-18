@@ -34,7 +34,7 @@ Create a file named `load_location.txt`  with a single line as follows:
 ### 5) Run the script
 
 <pre>
-java -jar sndm-<var>n.n.n</var>-mysql.jar -p sndm.properties -f load_location.txt
+java -ea -jar sndm-<var>n.n.n</var>-mysql.jar -p sndm.properties -f load_location.txt
 </pre>
 
 At this point the application should create a table named `cmn_location` in your MySQL database, and copy into it the contents of the ServiceNow `cmn_location` table. If you run the application a second time it will detect that the SQL table already exists. It will match field names between the ServiceNow and SQL tables, and update or insert records using `sys_id`. 
