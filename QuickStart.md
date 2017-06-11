@@ -19,10 +19,9 @@ Specify your ServiceNow and MySQL connection parameters.
     servicenow.url=https://dev00000.service-now.com/
     servicenow.username=admin
     servicenow.password=secret
-    datamart.url=jdbc:mysql://localhost
+    datamart.url=jdbc:mysql://localhost/sndm
     datamart.username=admin
     datamart.password=secret
-    datamart.schema=sndm
     datamart.dialect=mysql
 
 ### 4) Create a simple script
