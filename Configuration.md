@@ -12,7 +12,7 @@ The name of the properties file should be specified on the command line with the
 | :black_circle: | `datamart.password`      | |
 | :white_circle: | `datamart.schema`        | All target database table names will prefixed with this schema name. Note: this property must be set to blank or omitted for MySQL. For MySQL you must must specify the schema name in the `datamart.url` property as in the above example. |
 | :black_circle: | `datamart.dialect`       | References a section in the file `sqltemplates.xml`. Supported values are "mysql", "mssql", "oracle", "oracle2", "postgres" and "sqlite". | 
-| :white_circle: | `datamart.schema.servicenow.url` | Used to specify an an alternate ServiceNow instance for table definitions as described [here](Using a non admin account) |
+| :white_circle: | `datamart.schema.servicenow.url` | Used to specify an an alternate ServiceNow instance for table definitions as described in [Using a non admin account] [here](Using a non admin account) |
 | :white_circle: | `datamart.schema.servicenow.username` | See above |
 | :white_circle: | `datamart.schema.servicenow.password` | See above |
 | :white_circle: | `datamart.autocreate` | The default is "true", which causes the application to automatically create tables in the target database whenever it detects that the table is missing. If "false", the application will instead throw an exception if the target table is missing. |
