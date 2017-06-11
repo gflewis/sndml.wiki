@@ -8,7 +8,7 @@ Use the following command line option to execute a script file.
 </pre>
 
 ### Comments and Long Lines
-Each command in the script file must be on a single line unless a backslash ("\") is used as a line continuation character. 
+Each command in the script file must be on a single line unless a backslash ("\\") is used as a line continuation character. 
 
 A "#" is used to indicate the start of a comment line.
 
