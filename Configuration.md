@@ -10,7 +10,7 @@ The name of the properties file should be specified on the command line with the
 | :black_circle: | `datamart.url`           | JDBC URL for the target database; for example: "jdbc:mysql://localhost:3306/sndm" |
 | :black_circle: | `datamart.username`      | | 
 | :black_circle: | `datamart.password`      | |
-| :white_circle: | `datamart.schema`        | All target database table names will prefixed with this schema name. Note: this property must be set to blank or omitted for MySQL. For MySQL you must must specify the schema name in the `datamart.url` property as in the above example. |
+| :white_circle: | `datamart.schema`        | All target database table names will prefixed with this schema name. **Note:** This property must be set to blank or omitted for MySQL. For MySQL you must must specify the schema name in the `datamart.url` property as in the above example. |
 | :black_circle: | `datamart.dialect`       | References a section in the file `sqltemplates.xml`. Supported values are "mysql", "mssql", "oracle", "oracle2", "postgres" and "sqlite". | 
 | :white_circle: | `datamart.schema.servicenow.url` | Used to specify an an alternate ServiceNow instance for table definitions as described in [Using a non admin account]. |
 | :white_circle: | `datamart.schema.servicenow.username` | See above |
