@@ -4,13 +4,13 @@ The name of the properties file should be specified on the command line with the
 
 | :white_circle: | Property                 | Description |
 |----------------|:-------------------------|:------------|
-| :black_circle: | `servicenow.url`         | URL of the ServiceNow instance; for example: "https://dev00000.service-now.com/" | 
+| :black_circle: | `servicenow.url`         | URL of the ServiceNow instance; for example: <br/> `https://dev00000.service-now.com/` | 
 | :black_circle: | `servicenow.username`    | |
 | :black_circle: | `servicenow.password`    | |
-| :black_circle: | `datamart.url`           | JDBC URL for the target database; for example: `jdbc:mysql://localhost:3306/sndm` |
+| :black_circle: | `datamart.url`           | JDBC URL for the target database; for example: <br/> `jdbc:mysql://localhost:3306/sndm` |
 | :black_circle: | `datamart.username`      | | 
 | :black_circle: | `datamart.password`      | |
-| :white_circle: | `datamart.schema`        | All target database table names will prefixed with this schema name. **Note:** For MySQL leave this property blank and specify the schema in the URL as `jdbc:mysql://hostname/schema`. |
+| :white_circle: | `datamart.schema`        | All target database table names will prefixed with this schema name. <br/> **Note:** For MySQL leave this property blank and specify the schema in the URL as `jdbc:mysql://hostname/schema` |
 | :black_circle: | `datamart.dialect`       | References a section in the file `sqltemplates.xml`. Supported values are "mysql", "mssql", "oracle", "oracle2", "postgres" and "sqlite". | 
 | :white_circle: | `datamart.schema.servicenow.url` | Used to specify an an alternate ServiceNow instance for table definitions as described in [Using a non admin account]. |
 | :white_circle: | `datamart.schema.servicenow.username` | See above |
